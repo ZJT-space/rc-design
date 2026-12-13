@@ -1,0 +1,38 @@
+/*!
+ * RC Design — Mobile & Tablet Tokens & Environment (移动/平板端 < 1024px 专属与触控微调)
+ * 请在 common.css 之后引入
+ */
+
+:root {
+  // 1. 同名语义变量覆盖：手指触控防误触尺度 + 防 iOS 输入框自动放大
+  --rc-size-control-xs: 1.75rem;  // 28px
+  --rc-size-control-sm: 2.25rem;  // 36px
+  --rc-size-control-md: 2.625rem; // 42px
+  --rc-size-control-lg: 3rem;     // 48px
+  --rc-space-control-x: 1rem;     // 16px
+  --rc-font-size-body: 0.9375rem;                 // 15px 移动阅读舒适字号
+  --rc-font-size-control: var(--rc-font-size-md); // 16px 防止 iOS Safari 聚焦自动缩放页面
+
+  // 2. 移动与平板内部断点参考令牌（< 1024px 均归入移动触控端）
+  --rc-screen-xs: 375px;
+  --rc-screen-sm: 640px;
+  --rc-screen-md: 768px;
+
+  // 3. 全面屏安全区令牌（自动兜底 0px，需配合 viewport-fit=cover 使用）
+  --rc-safe-top: env(safe-area-inset-top, 0px);
+  --rc-safe-bottom: env(safe-area-inset-bottom, 0px);
+  --rc-safe-left: env(safe-area-inset-left, 0px);
+  --rc-safe-right: env(safe-area-inset-right, 0px);
+
+  // 4. 移动端经典导航与热区尺寸令牌
+  --rc-mobile-navbar-height: 2.75rem; // 44px 顶部导航净高
+  --rc-mobile-tabbar-height: 3.125rem; // 50px 底部标签栏净高
+  --rc-mobile-touch-min: 2.75rem;     // 44px 最小点击热区
+}
+
+// 5. 零优先级 (:where) 移动端原生触控体验优化
+:where(html) {
+  -webkit-tap-highlight-color: transparent;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}

@@ -1,0 +1,1098 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>RC Design Tokens — 全量交互式设计手册</title>
+  <link rel="stylesheet" href="../dist/common.css" />
+  <link rel="stylesheet" href="../dist/base.css" />
+  <link id="platform-link" rel="stylesheet" href="../dist/pc.css" />
+  <style>
+    /* 顶部栏 */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: var(--rc-z-sticky);
+      background: color-mix(in srgb, var(--rc-bg-container) 88%, transparent);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: var(--rc-border-width) solid var(--rc-border-light);
+      padding: var(--rc-space-3) var(--rc-space-page-x);
+    }
+    .topbar-inner {
+      max-width: var(--rc-container-xl);
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--rc-space-3);
+    }
+    .brand-title {
+      display: flex;
+      align-items: center;
+      gap: var(--rc-space-2);
+      font-size: var(--rc-font-size-lg);
+      font-weight: var(--rc-font-weight-semibold);
+    }
+    .brand-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: var(--rc-radius-full);
+      background: var(--rc-color-primary);
+      box-shadow: var(--rc-shadow-primary);
+    }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--rc-space-2);
+      align-items: center;
+    }
+    .search-box {
+      height: var(--rc-size-control-sm);
+      padding: 0 var(--rc-space-3);
+      font-family: var(--rc-font-family);
+      font-size: var(--rc-font-size-xs);
+      color: var(--rc-text-primary);
+      background: var(--rc-bg-muted);
+      border: var(--rc-border-width) solid transparent;
+      border-radius: var(--rc-radius-sm);
+      outline: none;
+      width: 210px;
+      transition: all var(--rc-duration-fast) var(--rc-ease-out);
+    }
+    .search-box:focus {
+      background: var(--rc-bg-container);
+      border-color: var(--rc-border-focus);
+      box-shadow: var(--rc-focus-ring);
+    }
+    .seg {
+      display: inline-flex;
+      background: var(--rc-bg-muted);
+      padding: 3px;
+      border-radius: var(--rc-radius-sm);
+      gap: 2px;
+    }
+    .seg button {
+      border: none;
+      background: transparent;
+      color: var(--rc-text-secondary);
+      font-family: inherit;
+      font-size: var(--rc-font-size-xs);
+      font-weight: var(--rc-font-weight-medium);
+      padding: 5px 10px;
+      border-radius: calc(var(--rc-radius-sm) - 2px);
+      cursor: pointer;
+      transition: all var(--rc-duration-fast) var(--rc-ease-out);
+    }
+    .seg button.active {
+      background: var(--rc-bg-container);
+      color: var(--rc-color-primary);
+      box-shadow: var(--rc-shadow-xs);
+    }
+
+    /* 主体布局：左侧目录 + 右侧内容 */
+    .layout {
+      max-width: var(--rc-container-xl);
+      margin: 0 auto;
+      padding: var(--rc-space-6) var(--rc-space-page-x) var(--rc-space-16);
+      display: grid;
+      grid-template-columns: 220px minmax(0, 1fr);
+      gap: var(--rc-space-6);
+      align-items: start;
+    }
+    @media (max-width: 960px) {
+      .layout {
+        grid-template-columns: 1fr;
+      }
+      .sidebar {
+        display: none;
+      }
+    }
+    .sidebar {
+      position: sticky;
+      top: 76px;
+      background: var(--rc-bg-container);
+      border: var(--rc-border-width) solid var(--rc-border-light);
+      border-radius: var(--rc-radius-lg);
+      padding: var(--rc-space-3);
+      box-shadow: var(--rc-shadow-sm);
+    }
+    .nav-title {
+      font-size: var(--rc-font-size-xs);
+      font-weight: var(--rc-font-weight-semibold);
+      color: var(--rc-text-tertiary);
+      padding: var(--rc-space-1) var(--rc-space-2);
+      margin-bottom: var(--rc-space-1);
+    }
+    .nav-list {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .nav-list a {
+      text-decoration: none;
+      color: var(--rc-text-secondary);
+      font-size: var(--rc-font-size-xs);
+      font-weight: var(--rc-font-weight-medium);
+      padding: 7px 10px;
+      border-radius: var(--rc-radius-sm);
+      transition: all var(--rc-duration-fast) var(--rc-ease-out);
+    }
+    .nav-list a:hover {
+      background: var(--rc-bg-muted);
+      color: var(--rc-color-primary);
+    }
+
+    .main-col {
+      display: flex;
+      flex-direction: column;
+      gap: var(--rc-space-section);
+      min-width: 0;
+    }
+    .section-card {
+      background: var(--rc-bg-container);
+      border: var(--rc-border-width) solid var(--rc-border-light);
+      border-radius: var(--rc-radius-lg);
+      padding: var(--rc-space-card);
+      box-shadow: var(--rc-shadow-sm);
+      scroll-margin-top: 80px;
+    }
+    .section-title {
+      margin: 0 0 var(--rc-space-1) 0;
+      font-size: var(--rc-font-size-xl);
+      font-weight: var(--rc-font-weight-semibold);
+      line-height: var(--rc-line-height-snug);
+    }
+    .section-desc {
+      margin: 0 0 var(--rc-space-5) 0;
+      color: var(--rc-text-secondary);
+      font-size: var(--rc-font-size-sm);
+    }
+    .sub-heading {
+      font-size: var(--rc-font-size-sm);
+      font-weight: var(--rc-font-weight-semibold);
+      color: var(--rc-text-primary);
+      margin: var(--rc-space-5) 0 var(--rc-space-3) 0;
+    }
+    .sub-heading:first-of-type {
+      margin-top: 0;
+    }
+    .token-chip {
+      display: inline-block;
+      font-family: var(--rc-font-mono);
+      font-size: 11px;
+      color: var(--rc-color-primary);
+      background: var(--rc-color-primary-bg);
+      padding: 2px 6px;
+      border-radius: var(--rc-radius-xs);
+      cursor: pointer;
+    }
+
+    /* 1. 综合 UI 样板间 */
+    .ui-showcase {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: var(--rc-space-4);
+    }
+    .ui-panel {
+      background: var(--rc-bg-page);
+      border: var(--rc-border-width) solid var(--rc-border-light);
+      border-radius: var(--rc-radius-md);
+      padding: var(--rc-space-4);
+      display: flex;
+      flex-direction: column;
+      gap: var(--rc-space-3);
+    }
+    .demo-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--rc-space-2);
+    }
+    .demo-input {
+      width: 100%;
+      height: var(--rc-size-control-md);
+      padding: 0 var(--rc-space-control-x);
+      font-family: var(--rc-font-family);
+      font-size: var(--rc-font-size-control);
+      color: var(--rc-text-primary);
+      background: var(--rc-bg-container);
+      border: var(--rc-border-width) solid var(--rc-border-default);
+      border-radius: var(--rc-radius-sm);
+      outline: none;
+      transition: border-color var(--rc-duration-fast) var(--rc-ease-out),
+                  box-shadow var(--rc-duration-fast) var(--rc-ease-out);
+    }
+    .demo-input::placeholder { color: var(--rc-text-tertiary); }
+    .demo-input:hover { border-color: var(--rc-border-strong); }
+    .demo-input:focus {
+      border-color: var(--rc-border-focus);
+      box-shadow: var(--rc-focus-ring);
+    }
+    .demo-input--danger {
+      border-color: var(--rc-color-danger);
+      box-shadow: var(--rc-focus-ring-danger);
+    }
+    .demo-input:disabled {
+      background: var(--rc-bg-muted);
+      color: var(--rc-text-disabled);
+      cursor: not-allowed;
+    }
+    .demo-btn {
+      height: var(--rc-size-control-md);
+      padding: 0 var(--rc-space-4);
+      font-family: var(--rc-font-family);
+      font-size: var(--rc-font-size-control);
+      font-weight: var(--rc-font-weight-medium);
+      border-radius: var(--rc-radius-sm);
+      border: var(--rc-border-width) solid transparent;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--rc-space-1-5);
+      transition: all var(--rc-duration-fast) var(--rc-ease-out);
+    }
+    .demo-btn--primary {
+      background: var(--rc-color-primary);
+      color: var(--rc-color-primary-fg);
+      box-shadow: var(--rc-shadow-primary);
+    }
+    .demo-btn--primary:hover { background: var(--rc-color-primary-hover); }
+    .demo-btn--primary:active { background: var(--rc-color-primary-active); }
+    .demo-btn--soft {
+      background: var(--rc-color-primary-bg);
+      color: var(--rc-color-primary);
+      border-color: var(--rc-color-primary-border);
+    }
+    .demo-btn--soft:hover { background: var(--rc-color-primary-bg-hover); }
+    .demo-btn--ghost {
+      background: var(--rc-bg-container);
+      color: var(--rc-text-primary);
+      border-color: var(--rc-border-default);
+    }
+    .demo-btn--ghost:hover {
+      border-color: var(--rc-color-primary);
+      color: var(--rc-color-primary);
+    }
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 10px;
+      border-radius: var(--rc-radius-full);
+      font-size: var(--rc-font-size-xs);
+      font-weight: var(--rc-font-weight-medium);
+      border: var(--rc-border-width) solid transparent;
+    }
+    .alert-box {
+      padding: var(--rc-space-3);
+      border-radius: var(--rc-radius-sm);
+      font-size: var(--rc-font-size-xs);
+      border: var(--rc-border-width) solid var(--rc-color-info-border);
+      background: var(--rc-color-info-bg);
+      color: var(--rc-color-info);
+    }
+    .mock-modal-wrap {
+      position: relative;
+      height: 150px;
+      border-radius: var(--rc-radius-md);
+      background: var(--rc-bg-mask);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: var(--rc-space-3);
+    }
+    .mock-modal {
+      width: 100%;
+      max-width: 260px;
+      background: var(--rc-bg-elevated);
+      border-radius: var(--rc-radius-xl);
+      padding: var(--rc-space-4);
+      box-shadow: var(--rc-shadow-xl);
+      border: var(--rc-border-width) solid var(--rc-border-light);
+    }
+    .live-metrics {
+      margin-top: var(--rc-space-4);
+      padding: var(--rc-space-3);
+      background: var(--rc-bg-muted);
+      border-radius: var(--rc-radius-sm);
+      font-family: var(--rc-font-mono);
+      font-size: var(--rc-font-size-xs);
+      color: var(--rc-text-secondary);
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--rc-space-4);
+    }
+
+    /* 2. 语义色彩 */
+    .role-matrix {
+      display: flex;
+      flex-direction: column;
+      gap: var(--rc-space-3);
+    }
+    .role-row {
+      display: grid;
+      grid-template-columns: 90px repeat(7, minmax(0, 1fr));
+      gap: var(--rc-space-2);
+      align-items: center;
+    }
+    @media (max-width: 820px) {
+      .role-row { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+    .role-name {
+      font-size: var(--rc-font-size-xs);
+      font-weight: var(--rc-font-weight-semibold);
+      color: var(--rc-text-secondary);
+    }
+    .swatch {
+      border-radius: var(--rc-radius-sm);
+      border: var(--rc-border-width) solid var(--rc-border-light);
+      overflow: hidden;
+      cursor: pointer;
+      background: var(--rc-bg-container);
+      transition: transform var(--rc-duration-fast) var(--rc-ease-out),
+                  box-shadow var(--rc-duration-fast) var(--rc-ease-out);
+    }
+    .swatch:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--rc-shadow-md);
+    }
+    .swatch-color { height: 38px; }
+    .swatch-meta {
+      padding: 6px 8px;
+      font-family: var(--rc-font-mono);
+      font-size: 10px;
+      color: var(--rc-text-secondary);
+      word-break: break-all;
+      line-height: 1.3;
+    }
+    .semantic-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(155px, 1fr));
+      gap: var(--rc-space-2);
+    }
+
+    /* 3. 基础色板 */
+    .palette-row { margin-bottom: var(--rc-space-3); }
+    .palette-label {
+      font-size: var(--rc-font-size-xs);
+      font-weight: var(--rc-font-weight-semibold);
+      margin-bottom: var(--rc-space-1);
+      color: var(--rc-text-secondary);
+    }
+    .palette-strip {
+      display: grid;
+      grid-template-columns: repeat(11, minmax(0, 1fr));
+      gap: var(--rc-space-1);
+    }
+    .palette-cell {
+      height: 40px;
+      border-radius: var(--rc-radius-xs);
+      cursor: pointer;
+      display: flex;
+      align-items: flex-end;
+      padding: 4px 5px;
+      font-family: var(--rc-font-mono);
+      font-size: 10px;
+      border: 1px solid rgba(128, 128, 128, 0.14);
+      transition: transform var(--rc-duration-fast) var(--rc-ease-out);
+    }
+    .palette-cell:hover { transform: scale(1.07); z-index: 2; }
+
+    /* 4. 排版 */
+    .type-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: var(--rc-space-3);
+      padding: var(--rc-space-2) 0;
+      border-bottom: 1px dashed var(--rc-border-light);
+      cursor: pointer;
+    }
+    .type-token {
+      min-width: 185px;
+      font-family: var(--rc-font-mono);
+      font-size: var(--rc-font-size-xs);
+      color: var(--rc-color-primary);
+    }
+    .lh-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+      gap: var(--rc-space-3);
+    }
+    .lh-card {
+      background: var(--rc-bg-page);
+      border: var(--rc-border-width) solid var(--rc-border-light);
+      border-radius: var(--rc-radius-sm);
+      padding: var(--rc-space-3);
+      cursor: pointer;
+    }
+
+    /* 5. 间距与尺寸 */
+    .space-row {
+      display: flex;
+      align-items: center;
+      gap: var(--rc-space-3);
+      padding: 5px 0;
+      cursor: pointer;
+    }
+    .space-bar {
+      height: 12px;
+      background: var(--rc-color-primary);
+      border-radius: var(--rc-radius-xs);
+      min-width: 2px;
+    }
+    .ctrl-compare {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      gap: var(--rc-space-3);
+    }
+    .ctrl-box {
+      background: var(--rc-color-primary-bg);
+      border: var(--rc-border-width) solid var(--rc-color-primary-border);
+      color: var(--rc-color-primary);
+      border-radius: var(--rc-radius-sm);
+      padding: 0 var(--rc-space-3);
+      display: inline-flex;
+      align-items: center;
+      font-family: var(--rc-font-mono);
+      font-size: var(--rc-font-size-xs);
+      cursor: pointer;
+    }
+
+    /* 6. 圆角与阴影 */
+    .box-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+      gap: var(--rc-space-4);
+    }
+    .demo-box {
+      height: 82px;
+      background: var(--rc-bg-elevated);
+      border: var(--rc-border-width) solid var(--rc-border-default);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      cursor: pointer;
+      font-family: var(--rc-font-mono);
+      font-size: 11px;
+      color: var(--rc-text-secondary);
+      text-align: center;
+      padding: 6px;
+    }
+
+    /* 7. 层级与动效 */
+    .z-stack {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--rc-space-2);
+    }
+    .z-pill {
+      padding: 8px 12px;
+      border-radius: var(--rc-radius-sm);
+      background: var(--rc-bg-page);
+      border: var(--rc-border-width) solid var(--rc-border-default);
+      font-family: var(--rc-font-mono);
+      font-size: var(--rc-font-size-xs);
+      cursor: pointer;
+    }
+    .motion-track {
+      background: var(--rc-bg-page);
+      border: var(--rc-border-width) solid var(--rc-border-light);
+      border-radius: var(--rc-radius-sm);
+      padding: var(--rc-space-2) var(--rc-space-3);
+      margin-bottom: var(--rc-space-2);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--rc-space-3);
+    }
+    .motion-ball {
+      width: 24px;
+      height: 24px;
+      border-radius: var(--rc-radius-full);
+      background: var(--rc-color-primary);
+      transform: translateX(0);
+    }
+    .motion-track.playing .motion-ball {
+      transform: translateX(160px);
+    }
+
+    /* 8. PC 与移动端专属 */
+    .platform-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: var(--rc-space-4);
+    }
+    .scroll-demo {
+      height: 110px;
+      overflow-y: auto;
+      background: var(--rc-bg-page);
+      border: var(--rc-border-width) solid var(--rc-border-light);
+      border-radius: var(--rc-radius-sm);
+      padding: var(--rc-space-3);
+      font-size: var(--rc-font-size-xs);
+      color: var(--rc-text-secondary);
+    }
+    .phone-frame {
+      max-width: 300px;
+      border: 2px solid var(--rc-border-strong);
+      border-radius: var(--rc-radius-xl);
+      overflow: hidden;
+      background: var(--rc-bg-page);
+    }
+    .phone-nav {
+      height: var(--rc-mobile-navbar-height, 44px);
+      background: var(--rc-bg-container);
+      border-bottom: 1px solid var(--rc-border-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: var(--rc-font-size-sm);
+      font-weight: var(--rc-font-weight-semibold);
+    }
+    .phone-tab {
+      height: var(--rc-mobile-tabbar-height, 50px);
+      background: var(--rc-bg-container);
+      border-top: 1px solid var(--rc-border-light);
+      display: flex;
+      align-items: center;
+      justify-content: space-around;
+      font-size: var(--rc-font-size-xs);
+      color: var(--rc-text-secondary);
+    }
+    .hidden-by-search {
+      display: none !important;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      opacity: 0;
+      pointer-events: none;
+      z-index: var(--rc-z-toast);
+      background: var(--rc-bg-spotlight);
+      color: #fff;
+      padding: 8px 18px;
+      border-radius: var(--rc-radius-full);
+      font-size: var(--rc-font-size-xs);
+      box-shadow: var(--rc-shadow-lg);
+      transition: all var(--rc-duration-normal) var(--rc-ease-spring);
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-title">
+        <span class="brand-dot"></span>
+        <span>RC Design Tokens 全量设计手册</span>
+      </div>
+      <div class="toolbar">
+        <input id="search-input" class="search-box" type="search" placeholder="搜索变量名，如 primary / radius" />
+        <div class="seg" id="platform-switch">
+          <button type="button" class="active" data-platform="pc">PC 端 (pc.css)</button>
+          <button type="button" data-platform="mobile">移动端 (mobile.css)</button>
+        </div>
+        <div class="seg" id="theme-switch">
+          <button type="button" class="active" data-theme="auto">跟随系统</button>
+          <button type="button" data-theme="light">亮色</button>
+          <button type="button" data-theme="dark">暗色</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="nav-title">目录导航</div>
+      <nav class="nav-list">
+        <a href="#sec-showcase">1. 综合 UI 样板间</a>
+        <a href="#sec-semantic">2. 语义色彩全集</a>
+        <a href="#sec-palettes">3. 基础色板 (50~950)</a>
+        <a href="#sec-typography">4. 排版：字体/字号/行高/字重</a>
+        <a href="#sec-spacing">5. 间距、控件高度与容器</a>
+        <a href="#sec-effects">6. 圆角、边框与轻阴影</a>
+        <a href="#sec-motion">7. 层级 (z-index) 与动效</a>
+        <a href="#sec-platform">8. PC / 移动端专属令牌</a>
+      </nav>
+    </aside>
+
+    <main class="main-col">
+      <!-- 1. 综合 UI 样板间 -->
+      <section class="section-card" id="sec-showcase">
+        <h2 class="section-title">1. 综合 UI 样板间（跨组件库统一效果预览）</h2>
+        <p class="section-desc">切换右上角「PC 端 / 移动端」或「亮色 / 暗色」，下方所有元素共用同一套语义变量并自动同步。</p>
+        <div class="ui-showcase">
+          <div class="ui-panel">
+            <div class="sub-heading">表单状态与聚焦光环</div>
+            <input class="demo-input" type="text" placeholder="正常输入框（点击聚焦看紫光环）" />
+            <input class="demo-input demo-input--danger" type="text" value="错误态（--rc-focus-ring-danger）" />
+            <input class="demo-input" type="text" disabled value="禁用态（--rc-text-disabled）" />
+          </div>
+          <div class="ui-panel">
+            <div class="sub-heading">按钮、柔和标签与提示条</div>
+            <div class="demo-row">
+              <button class="demo-btn demo-btn--primary" type="button">主操作</button>
+              <button class="demo-btn demo-btn--soft" type="button">柔和浅底</button>
+              <button class="demo-btn demo-btn--ghost" type="button">描边</button>
+            </div>
+            <div class="demo-row">
+              <span class="tag" style="background:var(--rc-color-primary-bg);color:var(--rc-color-primary);border-color:var(--rc-color-primary-border)">Primary</span>
+              <span class="tag" style="background:var(--rc-color-success-bg);color:var(--rc-color-success);border-color:var(--rc-color-success-border)">Success</span>
+              <span class="tag" style="background:var(--rc-color-warning-bg);color:var(--rc-color-warning);border-color:var(--rc-color-warning-border)">Warning</span>
+              <span class="tag" style="background:var(--rc-color-danger-bg);color:var(--rc-color-danger);border-color:var(--rc-color-danger-border)">Danger</span>
+            </div>
+            <div class="alert-box">信息提示条：使用 --rc-color-info-bg 与 --rc-color-info-border</div>
+          </div>
+          <div class="ui-panel">
+            <div class="sub-heading">遮罩与浮层弹窗（--rc-bg-mask / elevated）</div>
+            <div class="mock-modal-wrap">
+              <div class="mock-modal">
+                <div style="font-weight:var(--rc-font-weight-semibold);margin-bottom:4px;">弹窗标题</div>
+                <div style="font-size:var(--rc-font-size-xs);color:var(--rc-text-secondary);">暗色下 --rc-bg-elevated 会比卡片更亮一级以体现空间层级。</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="live-metrics" id="live-metrics"></div>
+      </section>
+
+      <!-- 2. 语义色彩全集 -->
+      <section class="section-card" id="sec-semantic">
+        <h2 class="section-title">2. 语义色彩全集（外部组件库只从这一层取色）</h2>
+        <p class="section-desc">5 套状态色各自包含完整的 7 个槽位，外加文字、背景、边框、聚焦光环。点击任意色块复制变量名。</p>
+        <div class="sub-heading">品牌色与 4 套功能色（5 × 7 完整槽位）</div>
+        <div class="role-matrix" id="role-matrix"></div>
+        <div class="sub-heading">文字、背景、边框、遮罩与光环</div>
+        <div class="semantic-grid" id="semantic-surface"></div>
+      </section>
+
+      <!-- 3. 基础色板 -->
+      <section class="section-card" id="sec-palettes">
+        <h2 class="section-title">3. 基础层 50 ~ 950 色板（500 为基准色）</h2>
+        <p class="section-desc">含纯白 `--rc-white`、纯黑 `--rc-black` 及 6 套 11 级色阶。</p>
+        <div id="palettes"></div>
+      </section>
+
+      <!-- 4. 排版 -->
+      <section class="section-card" id="sec-typography">
+        <h2 class="section-title">4. 排版体系：字体栈、流式字号、行高与字重</h2>
+        <p class="section-desc">点击任意条目复制变量名。</p>
+        <div class="sub-heading">字体栈（--rc-font-sans / mono / serif / family）</div>
+        <div id="font-families"></div>
+        <div class="sub-heading">字号阶梯（xs ~ md 固定 rem，lg ~ 4xl 流式 clamp）</div>
+        <div id="type-list"></div>
+        <div class="sub-heading">行高（5 档无单位倍数）</div>
+        <div class="lh-grid" id="lh-grid"></div>
+        <div class="sub-heading">字重（400 / 500 / 600 / 700）</div>
+        <div id="fw-list"></div>
+      </section>
+
+      <!-- 5. 间距与尺寸 -->
+      <section class="section-card" id="sec-spacing">
+        <h2 class="section-title">5. 间距、控件高度、图标尺寸与容器最大宽度</h2>
+        <p class="section-desc">4px 基准间距阶梯、流式语义间距，以及跨库对齐的核心控件高度。</p>
+        <div class="sub-heading">通用控件高度对比（切换 PC / 移动端可观察高度变化）</div>
+        <div class="ctrl-compare" id="ctrl-heights"></div>
+        <div class="sub-heading">通用图标尺寸（sm 14px ~ xl 24px）</div>
+        <div class="ctrl-compare" id="icon-sizes"></div>
+        <div class="sub-heading">基础间距与流式语义间距刻度条</div>
+        <div id="space-list"></div>
+        <div class="sub-heading">内容容器最大宽度（640px ~ 1440px）</div>
+        <div id="container-list"></div>
+      </section>
+
+      <!-- 6. 圆角、边框与阴影 -->
+      <section class="section-card" id="sec-effects">
+        <h2 class="section-title">6. 圆角阶梯、边框宽度与轻阴影体系</h2>
+        <p class="section-desc">大圆角柔和基调（sm=8px / md=12px / lg=16px）与双层弥散轻阴影。</p>
+        <div class="sub-heading">圆角阶梯（none ~ full）</div>
+        <div class="box-grid" id="radii-grid"></div>
+        <div class="sub-heading">边框宽度与聚焦光环</div>
+        <div class="box-grid" id="border-ring-grid"></div>
+        <div class="sub-heading">轻阴影与主色光影</div>
+        <div class="box-grid" id="shadows-grid"></div>
+      </section>
+
+      <!-- 7. 层级与动效 -->
+      <section class="section-card" id="sec-motion">
+        <h2 class="section-title">7. 全局层级 (z-index) 与动效试玩</h2>
+        <p class="section-desc">z-index 每层预留 100 余量防弹层打架；点击下方动效轨道可实时播放动画。</p>
+        <div class="sub-heading">9 层 z-index 阶梯</div>
+        <div class="z-stack" id="z-stack"></div>
+        <div class="sub-heading">动效时长与缓动曲线（点击轨道播放/复位）</div>
+        <div id="motion-list"></div>
+      </section>
+
+      <!-- 8. PC 与移动端专属 -->
+      <section class="section-card" id="sec-platform">
+        <h2 class="section-title">8. PC 端与移动端专属令牌预览</h2>
+        <p class="section-desc">分别对应 `pc.css` 与 `mobile.css` 中提供的专属骨架尺寸、断点与体验优化。</p>
+        <div class="platform-grid">
+          <div class="ui-panel">
+            <div class="sub-heading">PC 端专属（pc.css）</div>
+            <div style="font-size:var(--rc-font-size-xs);color:var(--rc-text-secondary);line-height:1.8;">
+              <div>顶栏高度 <span class="token-chip" onclick="copyVar('--rc-pc-header-height')">--rc-pc-header-height</span> (56px)</div>
+              <div>侧栏展开 <span class="token-chip" onclick="copyVar('--rc-pc-sidebar-width')">--rc-pc-sidebar-width</span> (240px)</div>
+              <div>侧栏收起 <span class="token-chip" onclick="copyVar('--rc-pc-sidebar-collapsed')">--rc-pc-sidebar-collapsed</span> (64px)</div>
+              <div>PC 断点 <span class="token-chip" onclick="copyVar('--rc-screen-lg')">1024px</span> / <span class="token-chip" onclick="copyVar('--rc-screen-xl')">1280px</span> / <span class="token-chip" onclick="copyVar('--rc-screen-2xl')">1536px</span></div>
+            </div>
+            <div class="scroll-demo">
+              <strong>柔和细滚动条实际效果（6px）：</strong><br/>
+              pc.css 通过 :where(*) 零优先级自动美化了滚动条，不会覆盖任何组件库自带滚动条。<br/><br/>
+              向下滚动查看更多占位文本……<br/>
+              Line 1 · RC Design<br/>Line 2 · RC Design<br/>Line 3 · RC Design<br/>Line 4 · RC Design
+            </div>
+          </div>
+
+          <div class="ui-panel">
+            <div class="sub-heading">移动端专属（mobile.css）</div>
+            <div style="font-size:var(--rc-font-size-xs);color:var(--rc-text-secondary);line-height:1.8;">
+              <div>安全区 <span class="token-chip" onclick="copyVar('--rc-safe-top')">--rc-safe-top</span> / <span class="token-chip" onclick="copyVar('--rc-safe-bottom')">--rc-safe-bottom</span></div>
+              <div>最小触控热区 <span class="token-chip" onclick="copyVar('--rc-mobile-touch-min')">--rc-mobile-touch-min</span> (44px)</div>
+              <div>移动断点 <span class="token-chip" onclick="copyVar('--rc-screen-xs')">375px</span> / <span class="token-chip" onclick="copyVar('--rc-screen-sm')">640px</span> / <span class="token-chip" onclick="copyVar('--rc-screen-md')">768px</span></div>
+            </div>
+            <div class="phone-frame">
+              <div class="phone-nav">Navbar (44px)</div>
+              <div style="padding:16px;font-size:12px;color:var(--rc-text-secondary);text-align:center;">内容区（已禁用点击高亮闪烁）</div>
+              <div class="phone-tab"><span>首页</span><span>发现</span><span>我的</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="toast" id="toast">已复制</div>
+
+  <script>
+    const toastEl = document.getElementById('toast');
+    let toastTimer;
+    function copyVar(varName) {
+      const text = `var(${varName})`;
+      navigator.clipboard?.writeText(text);
+      toastEl.textContent = `已复制：${text}`;
+      toastEl.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toastEl.classList.remove('show'), 1600);
+    }
+
+    // 2. 语义色彩 5x7 矩阵
+    const roles = ['primary', 'success', 'warning', 'danger', 'info'];
+    const slots = ['', '-hover', '-active', '-bg', '-bg-hover', '-border', '-fg'];
+    const roleMatrix = document.getElementById('role-matrix');
+    roles.forEach(role => {
+      const row = document.createElement('div');
+      row.className = 'role-row';
+      row.innerHTML = `<div class="role-name">${role}</div>`;
+      slots.forEach(slot => {
+        const name = `--rc-color-${role}${slot}`;
+        const el = document.createElement('div');
+        el.className = 'swatch';
+        el.dataset.token = name;
+        el.innerHTML = `<div class="swatch-color" style="background: var(${name})"></div><div class="swatch-meta">${name}</div>`;
+        el.onclick = () => copyVar(name);
+        row.appendChild(el);
+      });
+      roleMatrix.appendChild(row);
+    });
+
+    const surfaceTokens = [
+      '--rc-text-primary', '--rc-text-secondary', '--rc-text-tertiary', '--rc-text-disabled', '--rc-text-inverse',
+      '--rc-bg-page', '--rc-bg-container', '--rc-bg-elevated', '--rc-bg-muted', '--rc-bg-spotlight', '--rc-bg-mask',
+      '--rc-border-default', '--rc-border-light', '--rc-border-strong', '--rc-border-focus'
+    ];
+    const surfaceGrid = document.getElementById('semantic-surface');
+    surfaceTokens.forEach(name => {
+      const el = document.createElement('div');
+      el.className = 'swatch';
+      el.dataset.token = name;
+      el.innerHTML = `<div class="swatch-color" style="background: var(${name})"></div><div class="swatch-meta">${name}</div>`;
+      el.onclick = () => copyVar(name);
+      surfaceGrid.appendChild(el);
+    });
+
+    // 3. 基础色板
+    const palettes = ['brand', 'gray', 'green', 'amber', 'red', 'blue'];
+    const steps = [50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950];
+    const palContainer = document.getElementById('palettes');
+    palettes.forEach(p => {
+      const row = document.createElement('div');
+      row.className = 'palette-row';
+      row.innerHTML = `<div class="palette-label">--rc-${p}-{50..950}</div>`;
+      const strip = document.createElement('div');
+      strip.className = 'palette-strip';
+      steps.forEach(s => {
+        const name = `--rc-${p}-${s}`;
+        const cell = document.createElement('div');
+        cell.className = 'palette-cell';
+        cell.dataset.token = name;
+        cell.style.background = `var(${name})`;
+        cell.style.color = s >= 500 ? '#fff' : '#181920';
+        cell.textContent = s;
+        cell.onclick = () => copyVar(name);
+        strip.appendChild(cell);
+      });
+      row.appendChild(strip);
+      palContainer.appendChild(row);
+    });
+
+    // 4. 排版
+    const fontFamilies = [
+      { name: '--rc-font-sans', sample: '系统无衬线：ABC abc 12345 清新柔和设计体系' },
+      { name: '--rc-font-mono', sample: '等宽字体：const rc = "0123456789";' },
+      { name: '--rc-font-serif', sample: '衬线字体：Typography & Editorial 优雅长文排版' }
+    ];
+    const ffEl = document.getElementById('font-families');
+    fontFamilies.forEach(f => {
+      const row = document.createElement('div');
+      row.className = 'type-row';
+      row.dataset.token = f.name;
+      row.innerHTML = `<span class="type-token">${f.name}</span><span style="font-family:var(${f.name})">${f.sample}</span>`;
+      row.onclick = () => copyVar(f.name);
+      ffEl.appendChild(row);
+    });
+
+    const sizes = ['xs', 'sm', 'md', 'lg', 'xl', '2xl', '3xl', '4xl'];
+    const typeList = document.getElementById('type-list');
+    sizes.forEach(sz => {
+      const name = `--rc-font-size-${sz}`;
+      const row = document.createElement('div');
+      row.className = 'type-row';
+      row.dataset.token = name;
+      row.innerHTML = `<span class="type-token">${name}</span><span style="font-size: var(${name});">RC Design 跨框架统一样式 123</span>`;
+      row.onclick = () => copyVar(name);
+      typeList.appendChild(row);
+    });
+
+    const lineHeights = [
+      { name: '--rc-line-height-none', val: '1' },
+      { name: '--rc-line-height-tight', val: '1.25' },
+      { name: '--rc-line-height-snug', val: '1.375' },
+      { name: '--rc-line-height-normal', val: '1.5' },
+      { name: '--rc-line-height-relaxed', val: '1.65' }
+    ];
+    const lhGrid = document.getElementById('lh-grid');
+    lineHeights.forEach(l => {
+      const card = document.createElement('div');
+      card.className = 'lh-card';
+      card.dataset.token = l.name;
+      card.innerHTML = `<div class="type-token" style="min-width:auto;margin-bottom:6px;">${l.name} (${l.val})</div><div style="font-size:13px;line-height:var(${l.name});color:var(--rc-text-secondary);">多行文本行高对比演示：保持段落呼吸感，不裁切上下字符。</div>`;
+      card.onclick = () => copyVar(l.name);
+      lhGrid.appendChild(card);
+    });
+
+    const weights = [
+      { name: '--rc-font-weight-regular', label: '400 Regular' },
+      { name: '--rc-font-weight-medium', label: '500 Medium' },
+      { name: '--rc-font-weight-semibold', label: '600 Semibold' },
+      { name: '--rc-font-weight-bold', label: '700 Bold' }
+    ];
+    const fwList = document.getElementById('fw-list');
+    weights.forEach(w => {
+      const row = document.createElement('div');
+      row.className = 'type-row';
+      row.dataset.token = w.name;
+      row.innerHTML = `<span class="type-token">${w.name}</span><span style="font-weight:var(${w.name})">${w.label} · 字体粗细演示</span>`;
+      row.onclick = () => copyVar(w.name);
+      fwList.appendChild(row);
+    });
+
+    // 5. 间距与尺寸
+    const ctrlHeights = ['xs', 'sm', 'md', 'lg'];
+    const ctrlWrap = document.getElementById('ctrl-heights');
+    ctrlHeights.forEach(s => {
+      const name = `--rc-size-control-${s}`;
+      const el = document.createElement('div');
+      el.className = 'ctrl-box';
+      el.dataset.token = name;
+      el.style.height = `var(${name})`;
+      el.textContent = `control-${s}`;
+      el.onclick = () => copyVar(name);
+      ctrlWrap.appendChild(el);
+    });
+
+    const iconSizes = ['sm', 'md', 'lg', 'xl'];
+    const iconWrap = document.getElementById('icon-sizes');
+    iconSizes.forEach(s => {
+      const name = `--rc-size-icon-${s}`;
+      const el = document.createElement('div');
+      el.className = 'ctrl-box';
+      el.dataset.token = name;
+      el.style.height = '36px';
+      el.innerHTML = `<span style="display:inline-block;width:var(${name});height:var(${name});background:var(--rc-color-primary);border-radius:4px;margin-right:6px;"></span>icon-${s}`;
+      el.onclick = () => copyVar(name);
+      iconWrap.appendChild(el);
+    });
+
+    const spaces = ['0', '0-5', '1', '1-5', '2', '3', '4', '5', '6', '8', '10', '12', '16', 'page-x', 'card', 'section', 'control-x'];
+    const spaceList = document.getElementById('space-list');
+    spaces.forEach(s => {
+      const name = `--rc-space-${s}`;
+      const row = document.createElement('div');
+      row.className = 'space-row';
+      row.dataset.token = name;
+      row.innerHTML = `<span class="type-token">${name}</span><div class="space-bar" style="width:var(${name})"></div>`;
+      row.onclick = () => copyVar(name);
+      spaceList.appendChild(row);
+    });
+
+    const containers = [
+      { name: '--rc-container-sm', label: '640px (sm)' },
+      { name: '--rc-container-md', label: '960px (md)' },
+      { name: '--rc-container-lg', label: '1200px (lg)' },
+      { name: '--rc-container-xl', label: '1440px (xl)' }
+    ];
+    const contList = document.getElementById('container-list');
+    containers.forEach((c, idx) => {
+      const row = document.createElement('div');
+      row.className = 'space-row';
+      row.dataset.token = c.name;
+      row.innerHTML = `<span class="type-token">${c.name}</span><div class="space-bar" style="width:${(idx + 2) * 20}%;opacity:0.75;"></div><span style="font-size:11px;color:var(--rc-text-secondary)">${c.label}</span>`;
+      row.onclick = () => copyVar(c.name);
+      contList.appendChild(row);
+    });
+
+    // 6. 圆角、边框与阴影
+    const radii = ['none', 'xs', 'sm', 'md', 'lg', 'xl', '2xl', 'full'];
+    const radiiGrid = document.getElementById('radii-grid');
+    radii.forEach(r => {
+      const name = `--rc-radius-${r}`;
+      const box = document.createElement('div');
+      box.className = 'demo-box';
+      box.dataset.token = name;
+      box.style.borderRadius = `var(${name})`;
+      box.innerHTML = `<strong>radius-${r}</strong><span>${name}</span>`;
+      box.onclick = () => copyVar(name);
+      radiiGrid.appendChild(box);
+    });
+
+    const borderRingGrid = document.getElementById('border-ring-grid');
+    [
+      { name: '--rc-border-width', style: 'border-width:var(--rc-border-width)' },
+      { name: '--rc-border-width-thick', style: 'border-width:var(--rc-border-width-thick);border-color:var(--rc-color-primary)' },
+      { name: '--rc-focus-ring', style: 'box-shadow:var(--rc-focus-ring);border-color:var(--rc-border-focus)' },
+      { name: '--rc-focus-ring-danger', style: 'box-shadow:var(--rc-focus-ring-danger);border-color:var(--rc-color-danger)' }
+    ].forEach(item => {
+      const box = document.createElement('div');
+      box.className = 'demo-box';
+      box.dataset.token = item.name;
+      box.style.cssText = `border-radius:var(--rc-radius-md);${item.style}`;
+      box.innerHTML = `<span>${item.name}</span>`;
+      box.onclick = () => copyVar(item.name);
+      borderRingGrid.appendChild(box);
+    });
+
+    const shadows = ['none', 'xs', 'sm', 'md', 'lg', 'xl', 'primary'];
+    const shadowsGrid = document.getElementById('shadows-grid');
+    shadows.forEach(s => {
+      const name = `--rc-shadow-${s}`;
+      const box = document.createElement('div');
+      box.className = 'demo-box';
+      box.dataset.token = name;
+      box.style.borderRadius = 'var(--rc-radius-md)';
+      box.style.borderColor = 'var(--rc-border-light)';
+      box.style.boxShadow = `var(${name})`;
+      box.innerHTML = `<strong>shadow-${s}</strong><span>${name}</span>`;
+      box.onclick = () => copyVar(name);
+      shadowsGrid.appendChild(box);
+    });
+
+    // 7. 层级与动效
+    const zTokens = [
+      ['--rc-z-base', 0], ['--rc-z-raised', 10], ['--rc-z-sticky', 100],
+      ['--rc-z-dropdown', 1000], ['--rc-z-popover', 1100], ['--rc-z-drawer', 1200],
+      ['--rc-z-modal', 1300], ['--rc-z-toast', 1400], ['--rc-z-tooltip', 1500]
+    ];
+    const zStack = document.getElementById('z-stack');
+    zTokens.forEach(([name, val]) => {
+      const pill = document.createElement('div');
+      pill.className = 'z-pill';
+      pill.dataset.token = name;
+      pill.textContent = `${name} : ${val}`;
+      pill.onclick = () => copyVar(name);
+      zStack.appendChild(pill);
+    });
+
+    const motions = [
+      { label: 'fast (150ms) + ease-out', dur: '--rc-duration-fast', ease: '--rc-ease-out' },
+      { label: 'normal (240ms) + ease-in-out', dur: '--rc-duration-normal', ease: '--rc-ease-in-out' },
+      { label: 'slow (340ms) + ease-spring（微回弹）', dur: '--rc-duration-slow', ease: '--rc-ease-spring' }
+    ];
+    const motionList = document.getElementById('motion-list');
+    motions.forEach(m => {
+      const track = document.createElement('div');
+      track.className = 'motion-track';
+      track.dataset.token = `${m.dur} ${m.ease}`;
+      track.innerHTML = `<span style="font-size:12px;font-family:var(--rc-font-mono);color:var(--rc-text-secondary);">${m.label}</span><div style="flex:1;"><div class="motion-ball" style="transition: transform var(${m.dur}) var(${m.ease});"></div></div>`;
+      track.onclick = () => {
+        track.classList.toggle('playing');
+        copyVar(m.dur);
+      };
+      motionList.appendChild(track);
+    });
+
+    // 搜索过滤
+    document.getElementById('search-input').addEventListener('input', (e) => {
+      const q = e.target.value.trim().toLowerCase();
+      document.querySelectorAll('[data-token]').forEach(el => {
+        if (!q || el.dataset.token.toLowerCase().includes(q)) {
+          el.classList.remove('hidden-by-search');
+        } else {
+          el.classList.add('hidden-by-search');
+        }
+      });
+    });
+
+    function updateMetrics() {
+      const cs = getComputedStyle(document.documentElement);
+      const btn = document.querySelector('.demo-btn');
+      const btnRect = btn.getBoundingClientRect();
+      const inputCs = getComputedStyle(document.querySelector('.demo-input'));
+      document.getElementById('live-metrics').innerHTML = `
+        <span>控件高度 (--rc-size-control-md): <strong>${Math.round(btnRect.height)}px</strong> (${cs.getPropertyValue('--rc-size-control-md').trim()})</span>
+        <span>控件字号 (--rc-font-size-control): <strong>${inputCs.fontSize}</strong></span>
+        <span>正文默认字号 (--rc-font-size-body): <strong>${getComputedStyle(document.body).fontSize}</strong></span>
+      `;
+    }
+
+    const platformLink = document.getElementById('platform-link');
+    document.getElementById('platform-switch').addEventListener('click', (e) => {
+      const btn = e.target.closest('button[data-platform]');
+      if (!btn) return;
+      document.querySelectorAll('#platform-switch button').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      platformLink.href = `../dist/${btn.dataset.platform}.css`;
+      platformLink.onload = updateMetrics;
+      setTimeout(updateMetrics, 60);
+    });
+
+    document.getElementById('theme-switch').addEventListener('click', (e) => {
+      const btn = e.target.closest('button[data-theme]');
+      if (!btn) return;
+      document.querySelectorAll('#theme-switch button').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      if (btn.dataset.theme === 'auto') {
+        document.documentElement.removeAttribute('data-theme');
+      } else {
+        document.documentElement.setAttribute('data-theme', btn.dataset.theme);
+      }
+    });
+
+    window.addEventListener('load', updateMetrics);
+    window.addEventListener('resize', updateMetrics);
+  </script>
+</body>
+</html>

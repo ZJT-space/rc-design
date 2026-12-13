@@ -1,0 +1,88 @@
+// ============================================================================
+// RC Design — 基础层色板 (Primitive Palettes)
+// 说明：此处仅作为语义层的原始色值素材，外部组件库请优先取用语义层变量（--rc-color-* / --rc-text-* 等）
+// ============================================================================
+
+@mixin primitive-tokens {
+  // 纯色
+  --rc-white: #ffffff;
+  --rc-black: #000000;
+
+  // 品牌紫 Brand Purple（500 = #6458D6 基准主色）
+  --rc-brand-50: #f5f4fe;
+  --rc-brand-100: #eceafd;
+  --rc-brand-200: #d9d5fa;
+  --rc-brand-300: #b9b2f5;
+  --rc-brand-400: #9086e8;
+  --rc-brand-500: #6458d6;
+  --rc-brand-600: #5246c2;
+  --rc-brand-700: #4237a3;
+  --rc-brand-800: #362e83;
+  --rc-brand-900: #2e286b;
+  --rc-brand-950: #1d1846;
+
+  // 微冷中性灰 Cool Neutral Gray（与品牌紫协调，干净通透）
+  --rc-gray-50: #f8f9fc;
+  --rc-gray-100: #f1f3f8;
+  --rc-gray-200: #e3e6ee;
+  --rc-gray-300: #c8ccd8;
+  --rc-gray-400: #969aa8;
+  --rc-gray-500: #6e7180;
+  --rc-gray-600: #525563;
+  --rc-gray-700: #3b3e4a;
+  --rc-gray-800: #262934;
+  --rc-gray-900: #181920;
+  --rc-gray-950: #0f1015;
+
+  // 成功薄荷绿 Success Mint Green（500 = #18B779）
+  --rc-green-50: #ecfdf6;
+  --rc-green-100: #d1fae8;
+  --rc-green-200: #a7f3d3;
+  --rc-green-300: #6ee7b7;
+  --rc-green-400: #36d395;
+  --rc-green-500: #18b779;
+  --rc-green-600: #0f9661;
+  --rc-green-700: #0e774f;
+  --rc-green-800: #105e41;
+  --rc-green-900: #0f4d36;
+  --rc-green-950: #062c1e;
+
+  // 警告琥珀橙 Warning Amber（500 = #F59E0B）
+  --rc-amber-50: #fffbeb;
+  --rc-amber-100: #fef3c7;
+  --rc-amber-200: #fde68a;
+  --rc-amber-300: #fcd34d;
+  --rc-amber-400: #fbbf24;
+  --rc-amber-500: #f59e0b;
+  --rc-amber-600: #d97706;
+  --rc-amber-700: #b45309;
+  --rc-amber-800: #92400e;
+  --rc-amber-900: #78350f;
+  --rc-amber-950: #451a03;
+
+  // 危险珊瑚红 Danger Coral Red（500 = #EF4D56）
+  --rc-red-50: #fef2f3;
+  --rc-red-100: #fee2e4;
+  --rc-red-200: #fecace;
+  --rc-red-300: #fca5ac;
+  --rc-red-400: #f8727b;
+  --rc-red-500: #ef4d56;
+  --rc-red-600: #dc2f39;
+  --rc-red-700: #b9212a;
+  --rc-red-800: #991f27;
+  --rc-red-900: #7f2026;
+  --rc-red-950: #450c10;
+
+  // 信息天蓝 Info Sky Blue（500 = #3B82F6）
+  --rc-blue-50: #eff6ff;
+  --rc-blue-100: #dbeafe;
+  --rc-blue-200: #bfdbfe;
+  --rc-blue-300: #93c5fd;
+  --rc-blue-400: #60a5fa;
+  --rc-blue-500: #3b82f6;
+  --rc-blue-600: #2563eb;
+  --rc-blue-700: #1d4ed8;
+  --rc-blue-800: #1e40af;
+  --rc-blue-900: #1e3a8a;
+  --rc-blue-950: #172554;
+}

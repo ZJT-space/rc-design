@@ -1,0 +1,86 @@
+// ============================================================================
+// RC Design — 语义层：亮色模式 (Semantic Light Theme)
+// ============================================================================
+
+@mixin semantic-light-tokens {
+  color-scheme: light;
+
+  // 1. 品牌主色 Primary
+  --rc-color-primary: var(--rc-brand-500);
+  --rc-color-primary-hover: var(--rc-brand-400);
+  --rc-color-primary-active: var(--rc-brand-600);
+  --rc-color-primary-bg: var(--rc-brand-50);
+  --rc-color-primary-bg-hover: var(--rc-brand-100);
+  --rc-color-primary-border: var(--rc-brand-200);
+  --rc-color-primary-fg: var(--rc-white);
+
+  // 2. 成功色 Success
+  --rc-color-success: var(--rc-green-500);
+  --rc-color-success-hover: var(--rc-green-400);
+  --rc-color-success-active: var(--rc-green-600);
+  --rc-color-success-bg: var(--rc-green-50);
+  --rc-color-success-bg-hover: var(--rc-green-100);
+  --rc-color-success-border: var(--rc-green-200);
+  --rc-color-success-fg: var(--rc-white);
+
+  // 3. 警告色 Warning
+  --rc-color-warning: var(--rc-amber-500);
+  --rc-color-warning-hover: var(--rc-amber-400);
+  --rc-color-warning-active: var(--rc-amber-600);
+  --rc-color-warning-bg: var(--rc-amber-50);
+  --rc-color-warning-bg-hover: var(--rc-amber-100);
+  --rc-color-warning-border: var(--rc-amber-200);
+  --rc-color-warning-fg: var(--rc-white);
+
+  // 4. 危险/错误色 Danger
+  --rc-color-danger: var(--rc-red-500);
+  --rc-color-danger-hover: var(--rc-red-400);
+  --rc-color-danger-active: var(--rc-red-600);
+  --rc-color-danger-bg: var(--rc-red-50);
+  --rc-color-danger-bg-hover: var(--rc-red-100);
+  --rc-color-danger-border: var(--rc-red-200);
+  --rc-color-danger-fg: var(--rc-white);
+
+  // 5. 信息色 Info
+  --rc-color-info: var(--rc-blue-500);
+  --rc-color-info-hover: var(--rc-blue-400);
+  --rc-color-info-active: var(--rc-blue-600);
+  --rc-color-info-bg: var(--rc-blue-50);
+  --rc-color-info-bg-hover: var(--rc-blue-100);
+  --rc-color-info-border: var(--rc-blue-200);
+  --rc-color-info-fg: var(--rc-white);
+
+  // 6. 文字色 Text
+  --rc-text-primary: var(--rc-gray-900);
+  --rc-text-secondary: var(--rc-gray-600);
+  --rc-text-tertiary: var(--rc-gray-400);
+  --rc-text-disabled: #c2c5d0;
+  --rc-text-inverse: var(--rc-white);
+
+  // 7. 背景色 Background
+  --rc-bg-page: var(--rc-gray-50);
+  --rc-bg-container: var(--rc-white);
+  --rc-bg-elevated: var(--rc-white);
+  --rc-bg-muted: var(--rc-gray-100);
+  --rc-bg-spotlight: rgba(24, 25, 32, 0.85);
+  --rc-bg-mask: rgba(15, 16, 21, 0.45);
+
+  // 8. 边框与分割线 Border
+  --rc-border-default: var(--rc-gray-200);
+  --rc-border-light: #eef0f6;
+  --rc-border-strong: var(--rc-gray-300);
+  --rc-border-focus: var(--rc-brand-500);
+
+  // 9. 聚焦光环 Focus Ring
+  --rc-focus-ring: 0 0 0 3px rgba(100, 88, 214, 0.18);
+  --rc-focus-ring-danger: 0 0 0 3px rgba(239, 77, 86, 0.18);
+
+  // 10. 轻阴影体系 Shadows（双层弥散冷灰调 + 主色弥散光影）
+  --rc-shadow-none: none;
+  --rc-shadow-xs: 0 1px 2px rgba(24, 25, 32, 0.04);
+  --rc-shadow-sm: 0 2px 8px -1px rgba(24, 25, 32, 0.05), 0 1px 3px rgba(24, 25, 32, 0.03);
+  --rc-shadow-md: 0 6px 18px -2px rgba(24, 25, 32, 0.07), 0 2px 6px -1px rgba(24, 25, 32, 0.04);
+  --rc-shadow-lg: 0 12px 32px -4px rgba(24, 25, 32, 0.1), 0 4px 12px -2px rgba(24, 25, 32, 0.05);
+  --rc-shadow-xl: 0 20px 48px -8px rgba(24, 25, 32, 0.14), 0 8px 20px -4px rgba(24, 25, 32, 0.06);
+  --rc-shadow-primary: 0 6px 16px -2px rgba(100, 88, 214, 0.28);
+}

@@ -1,0 +1,46 @@
+{
+  "name": "rc-design",
+  "version": "1.0.0",
+  "description": "RC Design System Tokens — 跨框架、跨组件库统一设计令牌（支持共用 / PC 端 / 移动端按需引入与亮暗主题）",
+  "type": "module",
+  "main": "./dist/tokens.cjs",
+  "module": "./dist/tokens.js",
+  "types": "./dist/tokens.d.ts",
+  "style": "./dist/common.css",
+  "files": [
+    "dist",
+    "src"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/tokens.d.ts",
+      "import": "./dist/tokens.js",
+      "require": "./dist/tokens.cjs"
+    },
+    "./tokens": {
+      "types": "./dist/tokens.d.ts",
+      "import": "./dist/tokens.js",
+      "require": "./dist/tokens.cjs"
+    },
+    "./tokens.json": "./dist/tokens.json",
+    "./common.css": "./dist/common.css",
+    "./common.min.css": "./dist/common.min.css",
+    "./pc.css": "./dist/pc.css",
+    "./pc.min.css": "./dist/pc.min.css",
+    "./mobile.css": "./dist/mobile.css",
+    "./mobile.min.css": "./dist/mobile.min.css",
+    "./base.css": "./dist/base.css",
+    "./base.min.css": "./dist/base.min.css",
+    "./scss/*": "./src/*"
+  },
+  "sideEffects": [
+    "**/*.css",
+    "**/*.scss"
+  ],
+  "scripts": {
+    "build": "node scripts/build.mjs"
+  },
+  "devDependencies": {
+    "sass": "^1.80.0"
+  }
+}

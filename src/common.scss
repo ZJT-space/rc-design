@@ -1,0 +1,36 @@
+/*!
+ * RC Design — Common Tokens (双端共用基础与语义令牌)
+ * 无论 PC 端还是移动端项目均需首先引入本文件
+ */
+
+@use "tokens/primitives" as *;
+@use "tokens/typography" as *;
+@use "tokens/spacing-sizing" as *;
+@use "tokens/effects" as *;
+@use "tokens/semantic-light" as *;
+@use "tokens/semantic-dark" as *;
+
+:root {
+  @include primitive-tokens;
+  @include typography-tokens;
+  @include spacing-sizing-tokens;
+  @include effects-tokens;
+  @include semantic-light-tokens;
+}
+
+// 1. 跟随系统暗色（未手动锁死 light 时自动响应）
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    @include semantic-dark-tokens;
+  }
+}
+
+// 2. 手动指定亮色（支持 html 全局或任意局部容器覆盖）
+[data-theme="light"] {
+  @include semantic-light-tokens;
+}
+
+// 3. 手动指定暗色（支持 html 全局或任意局部容器覆盖）
+[data-theme="dark"] {
+  @include semantic-dark-tokens;
+}

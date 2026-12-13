@@ -1,0 +1,77 @@
+/*!
+ * RC Design — PC Tokens & Environment (桌面端 ≥ 1024px 专属与尺度微调)
+ * 请在 common.css 之后引入
+ */
+
+@mixin pc-scrollbar-light {
+  --rc-pc-scrollbar-thumb: rgba(24, 25, 32, 0.16);
+  --rc-pc-scrollbar-thumb-hover: rgba(24, 25, 32, 0.28);
+}
+
+@mixin pc-scrollbar-dark {
+  --rc-pc-scrollbar-thumb: rgba(255, 255, 255, 0.18);
+  --rc-pc-scrollbar-thumb-hover: rgba(255, 255, 255, 0.3);
+}
+
+:root {
+  // 1. 同名语义变量覆盖：键鼠精细操作尺度
+  --rc-size-control-xs: 1.5rem;   // 24px
+  --rc-size-control-sm: 2rem;     // 32px
+  --rc-size-control-md: 2.25rem;  // 36px
+  --rc-size-control-lg: 2.625rem; // 42px
+  --rc-space-control-x: 0.75rem;  // 12px
+  --rc-font-size-body: var(--rc-font-size-sm);    // 14px
+  --rc-font-size-control: var(--rc-font-size-sm); // 14px
+
+  // 2. PC 内部断点参考令牌（1024px 起）
+  --rc-screen-lg: 1024px;
+  --rc-screen-xl: 1280px;
+  --rc-screen-2xl: 1536px;
+
+  // 3. PC 经典骨架尺寸令牌
+  --rc-pc-header-height: 3.5rem;     // 56px
+  --rc-pc-sidebar-width: 15rem;      // 240px
+  --rc-pc-sidebar-collapsed: 4rem;   // 64px
+
+  // 4. PC 柔和细滚动条令牌
+  --rc-pc-scrollbar-size: 6px;
+  @include pc-scrollbar-light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    @include pc-scrollbar-dark;
+  }
+}
+
+[data-theme="light"] {
+  @include pc-scrollbar-light;
+}
+
+[data-theme="dark"] {
+  @include pc-scrollbar-dark;
+}
+
+// 5. 零优先级 (:where) 柔和细滚动条美化，不覆盖任何组件库自定义滚动条
+:where(*) {
+  scrollbar-width: thin;
+  scrollbar-color: var(--rc-pc-scrollbar-thumb) transparent;
+}
+
+:where(*)::-webkit-scrollbar {
+  width: var(--rc-pc-scrollbar-size);
+  height: var(--rc-pc-scrollbar-size);
+}
+
+:where(*)::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+:where(*)::-webkit-scrollbar-thumb {
+  background-color: var(--rc-pc-scrollbar-thumb);
+  border-radius: var(--rc-radius-full);
+}
+
+:where(*)::-webkit-scrollbar-thumb:hover {
+  background-color: var(--rc-pc-scrollbar-thumb-hover);
+}

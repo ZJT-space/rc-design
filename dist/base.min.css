@@ -1,0 +1,4 @@
+/*!
+ * RC Design — Optional Base Environment (可选的零优先级基础页面环境)
+ * 使用 :where() 零优先级，不会覆盖 Tailwind preflight 或任何组件库样式
+ */:where(*,*::before,*::after){box-sizing:border-box}:where(html){font-family:var(--rc-font-family);line-height:var(--rc-line-height-normal);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}:where(body){margin:0;font-family:var(--rc-font-family);font-size:var(--rc-font-size-body);line-height:var(--rc-line-height-normal);color:var(--rc-text-primary);background-color:var(--rc-bg-page)}:where(code,pre,kbd,samp){font-family:var(--rc-font-mono)}

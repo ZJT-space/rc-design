@@ -1,0 +1,38 @@
+// ============================================================================
+// RC Design — 圆角、边框宽度、层级与动效 (Radius, Border Width, Z-Index, Motion)
+// ============================================================================
+
+@mixin effects-tokens {
+  // 1. 圆角阶梯（大圆角柔和基调：核心 sm=8px / md=12px / lg=16px）
+  --rc-radius-none: 0;
+  --rc-radius-xs: 0.25rem;  // 4px
+  --rc-radius-sm: 0.5rem;   // 8px
+  --rc-radius-md: 0.75rem;  // 12px
+  --rc-radius-lg: 1rem;     // 16px
+  --rc-radius-xl: 1.25rem;  // 20px
+  --rc-radius-2xl: 1.5rem;  // 24px
+  --rc-radius-full: 9999px; // 胶囊 / 纯圆
+
+  // 2. 边框宽度（保持物理像素清晰）
+  --rc-border-width: 1px;
+  --rc-border-width-thick: 2px;
+
+  // 3. 全局层级阶梯（每层预留 100 余量，防止多组件库弹层互相遮挡）
+  --rc-z-base: 0;
+  --rc-z-raised: 10;
+  --rc-z-sticky: 100;
+  --rc-z-dropdown: 1000;
+  --rc-z-popover: 1100;
+  --rc-z-drawer: 1200;
+  --rc-z-modal: 1300;
+  --rc-z-toast: 1400;
+  --rc-z-tooltip: 1500;
+
+  // 4. 动效时长与缓动曲线
+  --rc-duration-fast: 150ms;
+  --rc-duration-normal: 240ms;
+  --rc-duration-slow: 340ms;
+  --rc-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --rc-ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+  --rc-ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+}

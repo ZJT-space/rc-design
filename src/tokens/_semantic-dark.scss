@@ -1,0 +1,87 @@
+// ============================================================================
+// RC Design — 语义层：暗色模式 (Semantic Dark Theme)
+// 支持：跟随系统 prefers-color-scheme: dark + 手动 data-theme="dark" / "light" 覆盖
+// ============================================================================
+
+@mixin semantic-dark-tokens {
+  color-scheme: dark;
+
+  // 1. 品牌主色 Primary（暗色下适度提亮一档，避免发闷）
+  --rc-color-primary: var(--rc-brand-400);
+  --rc-color-primary-hover: var(--rc-brand-300);
+  --rc-color-primary-active: var(--rc-brand-500);
+  --rc-color-primary-bg: rgba(144, 134, 232, 0.14);
+  --rc-color-primary-bg-hover: rgba(144, 134, 232, 0.22);
+  --rc-color-primary-border: rgba(144, 134, 232, 0.35);
+  --rc-color-primary-fg: var(--rc-white);
+
+  // 2. 成功色 Success
+  --rc-color-success: var(--rc-green-400);
+  --rc-color-success-hover: var(--rc-green-300);
+  --rc-color-success-active: var(--rc-green-500);
+  --rc-color-success-bg: rgba(54, 211, 149, 0.14);
+  --rc-color-success-bg-hover: rgba(54, 211, 149, 0.22);
+  --rc-color-success-border: rgba(54, 211, 149, 0.35);
+  --rc-color-success-fg: var(--rc-white);
+
+  // 3. 警告色 Warning
+  --rc-color-warning: var(--rc-amber-400);
+  --rc-color-warning-hover: var(--rc-amber-300);
+  --rc-color-warning-active: var(--rc-amber-500);
+  --rc-color-warning-bg: rgba(251, 191, 36, 0.14);
+  --rc-color-warning-bg-hover: rgba(251, 191, 36, 0.22);
+  --rc-color-warning-border: rgba(251, 191, 36, 0.35);
+  --rc-color-warning-fg: var(--rc-gray-950);
+
+  // 4. 危险/错误色 Danger
+  --rc-color-danger: var(--rc-red-400);
+  --rc-color-danger-hover: var(--rc-red-300);
+  --rc-color-danger-active: var(--rc-red-500);
+  --rc-color-danger-bg: rgba(248, 114, 123, 0.14);
+  --rc-color-danger-bg-hover: rgba(248, 114, 123, 0.22);
+  --rc-color-danger-border: rgba(248, 114, 123, 0.35);
+  --rc-color-danger-fg: var(--rc-white);
+
+  // 5. 信息色 Info
+  --rc-color-info: var(--rc-blue-400);
+  --rc-color-info-hover: var(--rc-blue-300);
+  --rc-color-info-active: var(--rc-blue-500);
+  --rc-color-info-bg: rgba(96, 165, 250, 0.14);
+  --rc-color-info-bg-hover: rgba(96, 165, 250, 0.22);
+  --rc-color-info-border: rgba(96, 165, 250, 0.35);
+  --rc-color-info-fg: var(--rc-white);
+
+  // 6. 文字色 Text
+  --rc-text-primary: #f2f3f8;
+  --rc-text-secondary: #a6aab8;
+  --rc-text-tertiary: var(--rc-gray-500);
+  --rc-text-disabled: #484b57;
+  --rc-text-inverse: var(--rc-gray-900);
+
+  // 7. 背景色 Background（暗色下靠表面明度递增体现层级：page < container < elevated）
+  --rc-bg-page: var(--rc-gray-950);
+  --rc-bg-container: var(--rc-gray-900);
+  --rc-bg-elevated: #21232c;
+  --rc-bg-muted: var(--rc-gray-800);
+  --rc-bg-spotlight: rgba(62, 65, 78, 0.92);
+  --rc-bg-mask: rgba(0, 0, 0, 0.65);
+
+  // 8. 边框与分割线 Border
+  --rc-border-default: #2e313d;
+  --rc-border-light: #232530;
+  --rc-border-strong: #434756;
+  --rc-border-focus: var(--rc-brand-400);
+
+  // 9. 聚焦光环 Focus Ring
+  --rc-focus-ring: 0 0 0 3px rgba(144, 134, 232, 0.28);
+  --rc-focus-ring-danger: 0 0 0 3px rgba(239, 77, 86, 0.28);
+
+  // 10. 暗色阴影体系 Shadows
+  --rc-shadow-none: none;
+  --rc-shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.28);
+  --rc-shadow-sm: 0 2px 8px -1px rgba(0, 0, 0, 0.36), 0 1px 3px rgba(0, 0, 0, 0.24);
+  --rc-shadow-md: 0 6px 18px -2px rgba(0, 0, 0, 0.46), 0 2px 6px -1px rgba(0, 0, 0, 0.3);
+  --rc-shadow-lg: 0 12px 32px -4px rgba(0, 0, 0, 0.56), 0 4px 12px -2px rgba(0, 0, 0, 0.36);
+  --rc-shadow-xl: 0 20px 48px -8px rgba(0, 0, 0, 0.68), 0 8px 20px -4px rgba(0, 0, 0, 0.42);
+  --rc-shadow-primary: 0 6px 18px -2px rgba(144, 134, 232, 0.32);
+}
